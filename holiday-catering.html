@@ -361,5 +361,11 @@ footer a{color:var(--gold-2)}
   document.querySelectorAll(".sec").forEach(function(s){io.observe(s)});
 })();
 </script>
+<script>
+/* Pass the visitor's channel (utm tags) on to the Square order links so each order's source is kept */
+(function(){try{var q=new URLSearchParams(location.search);if(!q.get('utm_source'))return;
+document.querySelectorAll('a[href*="square.site"]').forEach(function(a){var u=new URL(a.href);
+['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))u.searchParams.set(k,q.get(k));});a.href=u.toString();});}catch(e){}})();
+</script>
 </body>
 </html>
